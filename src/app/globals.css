@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  /* Luxury Chinese Theme Colors */
+  --gold-primary: #FFD700;
+  --gold-secondary: #D4AF37;
+  --gold-gradient-start: #FFD700;
+  --gold-gradient-end: #FFA500;
+  
+  --red-primary: #DC2626;
+  --red-dark: #7F1D1D;
+  --red-light: #EF4444;
+  
+  --bg-primary: #000000;
+  --bg-secondary: #0A0A0A;
+  --bg-surface: #1A1A1A;
+  
+  --text-primary: #FFFFFF;
+  --text-secondary: #A3A3A3;
+  --text-muted: #737373;
+  
+  /* Default theme */
+  --background: #000000;
+  --foreground: #FFFFFF;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-prompt);
+  --font-serif: var(--font-noto-serif);
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Prompt', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Text Gradient Gold */
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--gold-gradient-start), var(--gold-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gold Glow Effects */
+.glow-gold {
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+.glow-gold-strong {
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+}
+
+/* Shine Animation for Buttons */
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::after {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shine 3s infinite;
+}
+
+/* Pulse Animation */
+@keyframes pulse-gold {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+  }
+}
+
+.pulse-red {
+  animation: pulse-gold 2s infinite;
+}
+
+/* Bounce Animation for Scroll Indicator */
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+/* Scroll Reveal Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Card Hover Effects */
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(255, 215, 0, 0.15);
+}
+
+/* Button Hover Effects */
+.btn-gold {
+  background: transparent;
+  border: 2px solid var(--gold-primary);
+  color: var(--gold-primary);
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+  background: var(--gold-primary);
+  color: var(--bg-primary);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+}
+
+.btn-red {
+  background: var(--red-primary);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-red:hover {
+  background: var(--red-light);
+  box-shadow: 0 0 30px rgba(220, 38, 38, 0.4);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
+
+/* Selection */
+::selection {
+  background: rgba(255, 215, 0, 0.3);
+  color: white;
+}
